@@ -26,9 +26,11 @@ A Klipper macro that draws a sinusoidal purge/prime line before prints to prepar
 | Parameter | Default | Description |
 |---|---|---|
 | `FLOWRATE` | 10.0 | Volumetric flow rate (mm³/s) |
-| `AMPLITUDE` | 5.0 | Peak-to-peak width of the sine wave (mm) |
+| `AMPLITUDE` | 5.0 | Non-negative peak-to-peak width of the sine wave; must fit the perpendicular axis (mm) |
 | `PERIOD_LENGTH` | 5.0 | Length of one sine cycle along the travel direction (mm) |
 | `LINE_MARGIN` | 10.0 | Clearance from print area in adaptive mode (mm) |
+| `X_OFFSET` | 0.0 | Additional X adjustment after adaptive positioning (mm) |
+| `Y_OFFSET` | 0.0 | Additional Y adjustment after adaptive positioning (mm) |
 
 ### Rarely changed
 
@@ -56,3 +58,5 @@ When `ADAPTIVE_MODE=1`, the macro positions the purge line near the print area u
 2. Klipper's `[exclude_object]` polygon data
 
 The line is mirrored across the bed center when the print area is on the opposite side, and clamped to stay within bed boundaries.
+
+`X_OFFSET` and `Y_OFFSET` provide fine adjustments to the resulting adaptive purge position. They are applied only when adaptive mode has print coordinates from `SIZE` or `[exclude_object]`; otherwise they have no effect. The adjusted position is clamped to the configured toolhead limits, with room reserved for the squiggle amplitude on the perpendicular axis.
